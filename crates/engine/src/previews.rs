@@ -699,6 +699,9 @@ pub fn render(s: &mut Session, mode: RenderMode, p: &Value) -> Result<Value> {
                 part_of_batch: true,
                 // previews stand in for the monitor picture: display-referred SDR
                 sdr: true,
+                // composited on the GPU where the frame allows it, as an export is: on the CPU a
+                // 4K timeline renders its previews at about real time ÷ 17
+                gpu_rendering: filmcraft_export::GpuRendering::Auto,
                 ..Default::default()
             };
             match filmcraft_export::export(&project, seq, &settings, &provider, &prog) {
